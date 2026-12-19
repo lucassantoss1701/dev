@@ -4,9 +4,9 @@
 # ============================================================
 
 # Nome e descrição que aparecem no topo do site
-name: "Meu Caderno de Estudos"
-title: "Meu Caderno de Estudos"
-description: "Anotações e artigos sobre o que eu estou aprendendo."
+name: "Lucas Santos"
+title: "Lucas Santos"
+description: "Compartilhando pra multiplicar."
 
 logo: 'assets/images/logo.svg'
 favicon: 'assets/images/logo.svg'
@@ -28,13 +28,13 @@ permalink: /:title/
 # Autor(es). No cabeçalho de cada artigo use: author: eu
 authors:
   eu:
-    name: Seu Nome
-    display_name: Seu Nome
+    name: Lucas Santos
+    display_name: Lucas Santos
     gravatar: ""   # opcional: hash MD5 do seu e-mail no gravatar.com para mostrar sua foto
     # avatar: 'assets/images/minha-foto.jpg'   # ou use uma foto salva no repositório
     web: ""
     github: "https://github.com/lucassantoss1701"
-    description: "Escrevo aqui o que vou aprendendo nos estudos."
+    description: "Conhecimento compartilhado é conhecimento multiplicado."
 
 # Plugins
 plugins:

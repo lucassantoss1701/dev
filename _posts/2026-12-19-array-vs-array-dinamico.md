@@ -4,6 +4,7 @@ title: "Array x array dinâmico: o que são e como funcionam por dentro"
 author: eu
 categories: [ Estruturas de dados ]
 tags: [ array, array dinâmico, memória, complexidade ]
+image: assets/images/posts/arrays/capa.svg
 description: "Entenda o que é um array, por que o acesso por índice é tão rápido e como um array dinâmico consegue crescer mesmo sendo construído sobre um array de tamanho fixo."
 featured: true
 toc: true
