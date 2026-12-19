@@ -71,5 +71,5 @@ E abra http://localhost:4000.
 ## Personalizar
 
 O nome do blog, a descrição, seu nome e o link do GitHub ficam em `_config.yml`.
-A página "Sobre" fica em `_pages/about.md`. Para mostrar sua foto, salve a imagem em
-`assets/images/` e ative a linha `avatar` em `_config.yml`.
+A página "Sobre" fica em `_pages/about.md`. Sua foto vem direto do GitHub
+(linha `avatar` em `_config.yml`): trocou lá, troca aqui também.

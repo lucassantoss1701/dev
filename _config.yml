@@ -30,8 +30,7 @@ authors:
   eu:
     name: Lucas Santos
     display_name: Lucas Santos
-    gravatar: ""   # opcional: hash MD5 do seu e-mail no gravatar.com para mostrar sua foto
-    # avatar: 'assets/images/minha-foto.jpg'   # ou use uma foto salva no repositório
+    avatar: 'https://github.com/lucassantoss1701.png'   # mesma foto do seu GitHub
     web: ""
     github: "https://github.com/lucassantoss1701"
     description: "Conhecimento compartilhado é conhecimento multiplicado."

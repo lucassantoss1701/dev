@@ -899,3 +899,24 @@ iframe {
     opacity: 0;
     transition: opacity .25s;
 }
+/* Tabelas nos artigos */
+.article-post table:not(.rouge-table) {
+    width: 100%;
+    margin: 1.5rem 0 2rem;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+.article-post table:not(.rouge-table) th,
+.article-post table:not(.rouge-table) td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid rgba(0,0,0,.1);
+    text-align: left;
+    vertical-align: top;
+}
+.article-post table:not(.rouge-table) thead th {
+    border-bottom: 2px solid #2b59c3;
+    font-weight: 700;
+}
+.article-post table:not(.rouge-table) tbody tr:nth-child(even) {
+    background: #f7f9fd;
+}

@@ -119,9 +119,104 @@ Repare que inserir **no meio** é lento nos dois: para abrir espaço na posiçã
 - Use um **array de tamanho fixo** quando você sabe exatamente quantos itens vai ter e quer o mínimo de memória, por exemplo os 7 dias da semana ou os pixels de uma imagem de tamanho conhecido.
 - Use um **array dinâmico** quando a quantidade de itens muda com o tempo, o que é o caso mais comum no dia a dia. É por isso que, em Go, você usa slices (`[]int`) no dia a dia e arrays (`[5]int`) só em casos específicos.
 
+## Exercícios para praticar
+
+Agora é hora de colocar a mão no código. Os dois exercícios abaixo são do LeetCode. Tente resolver sozinho primeiro, clicando no link, e só depois leia a resolução.
+
+### Exercício 1: Remove Duplicates from Sorted Array (array)
+
+**Link:** [LeetCode 26 - Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) (fácil)
+
+**O problema:** você recebe um array de inteiros **ordenado**, com números repetidos. Precisa deixar cada número aparecer uma única vez, **no próprio array**, sem criar outro, e devolver quantos números únicos sobraram (`k`). Só as `k` primeiras posições importam.
+
+Exemplo: `[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]` vira `[0, 1, 2, 3, 4, ...]` e a resposta é `k = 5`.
+
+**Por que ele treina array:** o enunciado proíbe usar outro array. Você trabalha dentro do mesmo bloco de memória, lendo e escrevendo por índice, que é justamente a operação O(1) que vimos lá em cima.
+
+**A ideia:** usar dois índices andando pelo mesmo array.
+
+- `i` lê cada número, da esquerda para a direita.
+- `k` marca a próxima posição onde um número **novo** deve ser escrito.
+
+Como o array está ordenado, os repetidos ficam juntos. Basta comparar o número atual com o último que foi escrito: se for diferente, ele é novo, então escrevemos em `nums[k]` e avançamos `k`.
+
+```go
+func removeDuplicates(nums []int) int {
+    if len(nums) == 0 {
+        return 0
+    }
+
+    k := 1 // o primeiro número sempre é único
+    for i := 1; i < len(nums); i++ {
+        if nums[i] != nums[k-1] { // diferente do último único escrito?
+            nums[k] = nums[i]     // escreve na próxima posição livre
+            k++
+        }
+    }
+    return k
+}
+```
+
+Acompanhando com `[1, 1, 2]`:
+
+| i | nums[i] | último único (nums[k-1]) | ação | array | k |
+|---|---|---|---|---|---|
+| início | | | | `[1, 1, 2]` | 1 |
+| 1 | 1 | 1 | igual, ignora | `[1, 1, 2]` | 1 |
+| 2 | 2 | 1 | diferente, escreve em [1] | `[1, 2, 2]` | 2 |
+
+Resposta: `k = 2`, e as duas primeiras posições são `[1, 2]`.
+
+**Complexidade:** O(n) de tempo, porque cada item é lido uma vez, e O(1) de memória extra, porque só usamos duas variáveis.
+
+### Exercício 2: Concatenation of Array (array dinâmico)
+
+**Link:** [LeetCode 1929 - Concatenation of Array](https://leetcode.com/problems/concatenation-of-array/) (fácil)
+
+**O problema:** dado um array `nums` de tamanho `n`, devolva um array `ans` de tamanho `2n` que seja `nums` seguido de `nums` de novo.
+
+Exemplo: `[1, 2, 1]` vira `[1, 2, 1, 1, 2, 1]`.
+
+**Por que ele treina array dinâmico:** aqui a gente **cria** um slice novo, e dá para fazer isso de dois jeitos. Comparar os dois mostra na prática o custo de crescer que vimos no desenho.
+
+**Jeito 1: deixar o `append` crescer sozinho**
+
+```go
+func getConcatenation(nums []int) []int {
+    var ans []int              // len=0, cap=0
+    ans = append(ans, nums...) // cresce para caber n itens
+    ans = append(ans, nums...) // cheio de novo: cresce e copia tudo
+    return ans
+}
+```
+
+Funciona, mas o segundo `append` encontra o slice cheio, então o Go precisa reservar um bloco maior e **copiar** os itens que já estavam lá. É exatamente o passo a passo do desenho de crescimento.
+
+**Jeito 2: reservar o tamanho certo desde o começo**
+
+Nós já sabemos que a resposta terá exatamente `2n` itens. Então podemos criar o slice com esse tamanho e só preencher por índice:
+
+```go
+func getConcatenation(nums []int) []int {
+    n := len(nums)
+    ans := make([]int, 2*n) // um único bloco, já do tamanho final
+
+    for i, v := range nums {
+        ans[i] = v   // primeira metade
+        ans[i+n] = v // segunda metade
+    }
+    return ans
+}
+```
+
+Assim acontece **uma única** reserva de memória e nenhuma cópia extra. Os dois jeitos são O(n), mas o segundo evita trabalho desnecessário.
+
+**A lição:** use `append` livremente quando você não sabe quantos itens vai ter. Quando sabe, crie o slice com `make([]T, tamanho)` ou `make([]T, 0, capacidade)` e evite que ele precise crescer no meio do caminho.
+
 ## Resumo
 
 - Um array guarda itens do mesmo tipo lado a lado na memória, e isso permite acessar qualquer posição em O(1).
 - O array comum tem tamanho fixo e não consegue crescer.
 - O array dinâmico é um array comum mais o controle de **tamanho** e **capacidade**. Quando enche, ele copia tudo para um bloco maior.
 - Como ele cresce proporcionalmente, adicionar no fim custa O(1) amortizado.
+- Quando você já sabe o tamanho final, reservar a capacidade com `make` evita cópias desnecessárias.
