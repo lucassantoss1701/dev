@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "Array x array dinâmico: o que são e como funcionam por dentro"
+serie: estruturas-de-dados
+parte: 1
 author: eu
 categories: [ Estruturas de dados ]
 tags: [ array, array dinâmico, memória, complexidade ]

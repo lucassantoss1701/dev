@@ -1,0 +1,13 @@
+# Séries do blog: sequências de artigos com ordem definida, dentro de um tópico.
+#
+# Para colocar um artigo numa série, adicione no cabeçalho dele:
+#   serie: estruturas-de-dados   (a chave da série, igual à daqui)
+#   parte: 1                     (a posição do artigo na série)
+#
+# O artigo ganha uma caixa no topo com todas as partes, e os links
+# "anterior" e "próximo" no fim passam a seguir a série, não a data.
+
+estruturas-de-dados:
+  titulo: "Estruturas de dados do zero"
+  topico: "Estruturas de dados"
+  descricao: "Das peças básicas, array e lista ligada, até as estruturas montadas em cima delas."

@@ -944,3 +944,53 @@ iframe {
     color: #6b7385;
     margin-bottom: 2rem;
 }
+
+/* Caixa de série no topo do artigo */
+.article-post .serie-box {
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem 0.75rem;
+    border: 1px solid #e3e8f2;
+    border-left: 4px solid #2b59c3;
+    border-radius: 8px;
+    background: #f7f9fd;
+    font-size: 0.95rem;
+}
+.article-post .serie-box p {
+    margin: 0;
+}
+.article-post .serie-box-titulo {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+.article-post .serie-box-rotulo {
+    display: inline-block;
+    margin-right: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 4px;
+    background: #2b59c3;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.article-post .serie-box-posicao {
+    color: #6b7385;
+    font-size: 0.85rem;
+}
+.article-post .serie-box-partes {
+    margin: 0.6rem 0 0.25rem;
+    padding-left: 1.4rem;
+}
+.article-post .serie-box-partes li {
+    margin-bottom: 0.25rem;
+}
+.article-post .serie-box-partes li.atual {
+    font-weight: 700;
+}
+.PageNavigation .serie-nav-rotulo {
+    font-weight: 400;
+    color: #6b7385;
+    font-size: 0.8rem;
+}

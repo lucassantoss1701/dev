@@ -31,7 +31,8 @@ toc: false
 | Campo | Para que serve |
 |---|---|
 | `title` | Título que aparece no site. |
-| `categories` | A trilha do estudo (Banco de dados, Redes, ...). Gera a página de categorias. |
+| `categories` | O tópico do artigo (Banco de dados, Redes, ...). Use um só. Gera a página de categorias. |
+| `serie` e `parte` | Opcionais. Colocam o artigo numa série com ordem definida. Veja a seção **Séries** abaixo. |
 | `tags` | Palavras-chave livres. |
 | `image` | Opcional, e não vem no cabeçalho padrão. Se quiser capa, adicione `image: assets/images/posts/capa.jpg` e suba a imagem nessa pasta. |
 | `featured` | `true` coloca o artigo em **Destaques** no topo da home. |
@@ -39,6 +40,33 @@ toc: false
 
 Um modelo pronto está em `_drafts/modelo-de-artigo.md`. Rascunhos nessa pasta
 não aparecem no site.
+
+## Séries
+
+Uma série é uma sequência de artigos com ordem definida dentro de um tópico, como
+"Estruturas de dados do zero". Um tópico pode ter várias séries (em Banco de dados,
+por exemplo, uma de internals e outra de escalabilidade), e um artigo pode ficar fora
+de qualquer série.
+
+1. Cadastre a série uma vez em `_data/series.yml`:
+
+   ```yaml
+   banco-de-dados-internals:
+     titulo: "Banco de dados por dentro"
+     topico: "Banco de dados"
+     descricao: "Como um banco guarda, encontra e protege os dados."
+   ```
+
+2. Em cada artigo da série, adicione no cabeçalho:
+
+   ```yaml
+   serie: banco-de-dados-internals
+   parte: 1
+   ```
+
+O artigo ganha uma caixa no topo com todas as partes da série, e os links de
+anterior e próximo no fim da página passam a seguir a ordem da série, e não a data
+de publicação. Artigos fora de série continuam com a navegação por data.
 
 ## Markdown que você vai usar
 

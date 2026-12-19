@@ -1,0 +1,19 @@
+{% comment %}
+  Caixa da série no topo do artigo. Recebe as variáveis serie, partes e parte_atual do layout post.html.
+{% endcomment %}
+<nav class="serie-box" aria-label="Série {{ serie.titulo }}">
+    <p class="serie-box-titulo">
+        <span class="serie-box-rotulo">Série</span>
+        {{ serie.titulo }}
+    </p>
+    <p class="serie-box-posicao">Parte {{ page.parte }} de {{ partes.size }}</p>
+    <ol class="serie-box-partes">
+        {% for p in partes %}
+        {% if p.url == page.url %}
+        <li class="atual" aria-current="page">{{ p.title }}</li>
+        {% else %}
+        <li><a href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a></li>
+        {% endif %}
+        {% endfor %}
+    </ol>
+</nav>

@@ -3,6 +3,8 @@ layout: post
 title: "Pilha e fila: duas regras simples em cima de arrays e listas ligadas"
 date: 2026-12-19 12:55:00 -0300
 image: assets/images/posts/pilha-e-fila/capa.jpg
+serie: estruturas-de-dados
+parte: 3
 author: eu
 categories: [ Estruturas de dados ]
 tags: [ pilha, fila, fila circular, lifo, fifo, complexidade ]

@@ -3,6 +3,8 @@ layout: post
 title: "Lista ligada: o que é e como funciona por dentro"
 date: 2026-12-19 12:50:00 -0300
 image: assets/images/posts/lista-ligada/capa.jpg
+serie: estruturas-de-dados
+parte: 2
 author: eu
 categories: [ Estruturas de dados ]
 tags: [ lista ligada, ponteiros, memória, complexidade ]

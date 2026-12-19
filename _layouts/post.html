@@ -62,7 +62,24 @@ post_class: post-template
             <!-- End Featured Image -->
 
             <!-- Post Content -->
+            <!-- Série: as partes ficam em ordem pelo campo "parte" do cabeçalho -->
+            {% assign serie = nil %}
+            {% assign parte_anterior = nil %}
+            {% assign parte_seguinte = nil %}
+            {% if page.serie and site.data.series[page.serie] %}
+                {% assign serie = site.data.series[page.serie] %}
+                {% assign partes = site.posts | where: "serie", page.serie | sort: "parte" %}
+                {% for p in partes %}
+                    {% if p.url == page.url %}
+                        {% assign i_anterior = forloop.index0 | minus: 1 %}
+                        {% if i_anterior >= 0 %}{% assign parte_anterior = partes[i_anterior] %}{% endif %}
+                        {% assign parte_seguinte = partes[forloop.index] %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
             <div class="article-post">
+                {% if serie %}{% include serie.html %}{% endif %}
                 <!-- Toc if any -->
                 {% if page.toc %}
                     {% if page.beforetoc %}
@@ -122,11 +139,23 @@ post_class: post-template
 
             <!-- Prev/Next -->
             <div class="row PageNavigation d-flex justify-content-between font-weight-bold">
+            {% if serie %}
+            {% comment %} Artigo de série: anterior e próximo seguem a série {% endcomment %}
+            {% if parte_anterior %}
+            <a class="prev d-block col-md-6" href="{{ site.baseurl }}{{ parte_anterior.url }}"><small class="d-block serie-nav-rotulo">Parte anterior</small> &laquo; {{ parte_anterior.title }}</a>
+            {% else %}
+            <span class="d-block col-md-6"></span>
+            {% endif %}
+            {% if parte_seguinte %}
+            <a class="next d-block col-md-6 text-lg-right" href="{{ site.baseurl }}{{ parte_seguinte.url }}"><small class="d-block serie-nav-rotulo">Próxima parte</small> {{ parte_seguinte.title }} &raquo; </a>
+            {% endif %}
+            {% else %}
             {% if page.previous.url %}
             <a class="prev d-block col-md-6" href="{{ site.baseurl }}{{page.previous.url}}"> &laquo; {{page.previous.title}}</a>
             {% endif %}
             {% if page.next.url %}
             <a class="next d-block col-md-6 text-lg-right" href="{{ site.baseurl }}{{page.next.url}}">{{page.next.title}} &raquo; </a>
+            {% endif %}
             {% endif %}
             <div class="clearfix"></div>
             </div>

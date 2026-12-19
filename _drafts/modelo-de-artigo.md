@@ -3,6 +3,8 @@ layout: post
 title: "Título do artigo"
 author: eu
 categories: [ Estruturas de dados ]
+# serie: estruturas-de-dados   # opcional: a série do artigo (veja _data/series.yml)
+# parte: 4                     # opcional: a posição do artigo na série
 tags: [ go ]
 description: "Resumo de uma linha, usado no Google e ao compartilhar."
 featured: false
