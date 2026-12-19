@@ -776,6 +776,7 @@ iframe {
         border-radius: 0;
         background-image: url(../images/jumbotron.jpg);
         background-size: cover;
+        background-position: center 35%;
     }
 
     .jumbotron.fortags .col-md-4 {
@@ -919,4 +920,13 @@ iframe {
 }
 .article-post table:not(.rouge-table) tbody tr:nth-child(even) {
     background: #f7f9fd;
+}
+
+/* Animações (vídeos gerados com Manim) */
+.article-post video.animacao {
+    display: block;
+    width: 100%;
+    margin: 1.5rem 0 2rem;
+    border: 1px solid #e3e8f2;
+    border-radius: 8px;
 }

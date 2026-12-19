@@ -96,6 +96,11 @@ len=5 cap=8 [10 20 30 40 50]
 
 Repare na última linha: o slice estava cheio (`len=4 cap=4`), então o `append` criou um array novo com capacidade 8, copiou os 4 itens e colocou o 50 no fim, exatamente como no desenho. Por isso o resultado do `append` sempre precisa ser guardado de volta na variável (`numeros = append(numeros, ...)`): depois de crescer, o slice aponta para outro bloco de memória.
 
+Na animação abaixo dá para ver cada `append` acontecendo, com `len` e `cap` mudando a cada passo:
+
+<video class="animacao" src="{{ site.baseurl }}/assets/videos/arrays/append-crescendo.mp4" controls autoplay muted loop playsinline preload="metadata" aria-label="Animação do append: o slice cresce de capacidade 0 para 1, 2, 4 e 8, copiando os itens a cada crescimento"></video>
+
+
 ### Se copiar é caro, por que o append é considerado rápido?
 
 Copiar todos os itens custa O(n), e isso parece ruim. O segredo está em crescer **proporcionalmente**: como a capacidade dobra a cada vez, as cópias ficam cada vez mais raras. Para chegar a 1.000 itens a partir da capacidade 1, o array cresce só cerca de 10 vezes (1, 2, 4, 8, ..., 1024).
@@ -166,6 +171,11 @@ Acompanhando com `[1, 1, 2]`:
 | 2 | 2 | 1 | diferente, escreve em [1] | `[1, 2, 2]` | 2 |
 
 Resposta: `k = 2`, e as duas primeiras posições são `[1, 2]`.
+
+E aqui o algoritmo inteiro rodando em um array maior, `[1, 1, 2, 3, 3, 4]`, com os índices `i` e `k` andando passo a passo:
+
+<video class="animacao" src="{{ site.baseurl }}/assets/videos/arrays/remover-duplicados.mp4" controls autoplay muted loop playsinline preload="metadata" aria-label="Animação do algoritmo de remover duplicados com os índices i e k percorrendo o array"></video>
+
 
 **Complexidade:** O(n) de tempo, porque cada item é lido uma vez, e O(1) de memória extra, porque só usamos duas variáveis.
 

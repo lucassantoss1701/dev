@@ -57,6 +57,19 @@ fmt.Println("olá")
 ```
 ```
 
+## Desenhos e animações
+
+- **Desenhos:** no estilo do [Excalidraw](https://excalidraw.com). Exporte como SVG e salve em
+  `assets/images/posts/<assunto>/`. No texto: `![descrição]({{ site.baseurl }}/assets/images/posts/<assunto>/desenho.svg)`.
+- **Animações:** feitas com o [Manim](https://www.manim.community), a biblioteca Python usada para
+  animar algoritmos e matemática. O código de cada animação fica em `_animacoes/` (essa pasta não
+  vai para o site). Gere o vídeo com `manim -qh _animacoes/arquivo.py NomeDaCena`, copie o `.mp4`
+  para `assets/videos/<assunto>/` e coloque no texto:
+
+```html
+<video class="animacao" src="{{ site.baseurl }}/assets/videos/<assunto>/video.mp4" controls autoplay muted loop playsinline></video>
+```
+
 ## Ver o site no seu computador antes de publicar (opcional)
 
 Precisa do Ruby instalado. Na pasta do repositório:
