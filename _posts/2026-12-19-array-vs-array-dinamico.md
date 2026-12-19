@@ -4,13 +4,13 @@ title: "Array x array dinâmico: o que são e como funcionam por dentro"
 author: eu
 categories: [ Estruturas de dados ]
 tags: [ array, array dinâmico, memória, complexidade ]
-image: assets/images/posts/arrays/capa.svg
+image: assets/images/posts/arrays/capa.jpg
 description: "Entenda o que é um array, por que o acesso por índice é tão rápido e como um array dinâmico consegue crescer mesmo sendo construído sobre um array de tamanho fixo."
 featured: true
 toc: true
 ---
 
-O array é a estrutura de dados mais básica que existe, e quase todas as outras são construídas em cima dele. Neste artigo você vai ver o que é um array, por que ler uma posição dele é tão rápido e como o **array dinâmico** (a `list` do Python, o `ArrayList` do Java, o `vector` do C++) resolve a maior limitação do array comum: o tamanho fixo.
+O array é a estrutura de dados mais básica que existe, e quase todas as outras são construídas em cima dele. Neste artigo você vai ver o que é um array, por que ler uma posição dele é tão rápido e como o **array dinâmico** resolve a maior limitação do array comum: o tamanho fixo. Os exemplos são em Go, onde o array dinâmico se chama **slice**.
 
 ## O que é um array
 
@@ -20,13 +20,16 @@ Um array é uma sequência de itens **do mesmo tipo**, guardados **lado a lado n
 
 No desenho, temos um array com 5 números inteiros. Cada inteiro ocupa 4 bytes, então se o primeiro está no endereço 1000, o segundo está no 1004, o terceiro no 1008, e assim por diante. Não há espaço vazio entre eles, e antes e depois do array a memória pode estar sendo usada por outros dados do programa.
 
-Em C, um array assim é criado com um tamanho fixo:
+Em Go, um array tem o tamanho escrito no próprio tipo:
 
-```c
-int numeros[5] = {10, 20, 30, 40, 50};
+```go
+numeros := [5]int{10, 20, 30, 40, 50}
+
+fmt.Println(numeros[3])  // 40
+fmt.Println(len(numeros)) // 5
 ```
 
-Esse `5` é decidido na criação e **não muda mais**.
+Esse `5` faz parte do tipo `[5]int` e **não muda mais**. Um `[5]int` e um `[6]int` são tipos diferentes para o Go.
 
 ## Por que o acesso por índice é tão rápido
 
@@ -68,19 +71,30 @@ Quando o array dinâmico está cheio (tamanho igual à capacidade) e você adici
 3. Coloca o novo item no fim.
 4. Libera o bloco antigo.
 
-O fator de crescimento varia entre linguagens (o `ArrayList` do Java cresce 1,5 vez, por exemplo), mas a ideia é sempre a mesma: crescer proporcionalmente, e não de um em um. Você nunca vê isso acontecendo. Do seu lado, só existe um `append`:
+O fator de crescimento varia entre linguagens. O Go dobra a capacidade enquanto o slice é pequeno e passa a crescer em passos menores quando ele fica grande. A ideia é sempre a mesma: crescer proporcionalmente, e não de um em um.
 
-```python
-numeros = [10, 20, 30, 40]
-numeros.append(50)   # se estiver cheio, a lista cresce sozinha
-print(numeros[4])    # 50, e o acesso por índice continua O(1)
+No Go, o slice mostra isso direto: `len` é o tamanho e `cap` é a capacidade.
+
+```go
+numeros := make([]int, 0, 4) // tamanho 0, capacidade 4
+
+for i := 1; i <= 5; i++ {
+    numeros = append(numeros, i*10)
+    fmt.Printf("len=%d cap=%d %v\n", len(numeros), cap(numeros), numeros)
+}
 ```
 
-```java
-List<Integer> numeros = new ArrayList<>();
-numeros.add(10);
-numeros.add(20);     // o ArrayList cuida da capacidade por você
+Saída:
+
+```text
+len=1 cap=4 [10]
+len=2 cap=4 [10 20]
+len=3 cap=4 [10 20 30]
+len=4 cap=4 [10 20 30 40]
+len=5 cap=8 [10 20 30 40 50]
 ```
+
+Repare na última linha: o slice estava cheio (`len=4 cap=4`), então o `append` criou um array novo com capacidade 8, copiou os 4 itens e colocou o 50 no fim, exatamente como no desenho. Por isso o resultado do `append` sempre precisa ser guardado de volta na variável (`numeros = append(numeros, ...)`): depois de crescer, o slice aponta para outro bloco de memória.
 
 ### Se copiar é caro, por que o append é considerado rápido?
 
@@ -103,7 +117,7 @@ Repare que inserir **no meio** é lento nos dois: para abrir espaço na posiçã
 ## Quando usar cada um
 
 - Use um **array de tamanho fixo** quando você sabe exatamente quantos itens vai ter e quer o mínimo de memória, por exemplo os 7 dias da semana ou os pixels de uma imagem de tamanho conhecido.
-- Use um **array dinâmico** quando a quantidade de itens muda com o tempo, o que é o caso mais comum no dia a dia. É por isso que linguagens como Python e JavaScript usam arrays dinâmicos como lista padrão.
+- Use um **array dinâmico** quando a quantidade de itens muda com o tempo, o que é o caso mais comum no dia a dia. É por isso que, em Go, você usa slices (`[]int`) no dia a dia e arrays (`[5]int`) só em casos específicos.
 
 ## Resumo
 

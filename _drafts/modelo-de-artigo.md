@@ -3,7 +3,7 @@ layout: post
 title: "Título do artigo"
 author: eu
 categories: [ Estruturas de dados ]
-tags: [ sql ]
+tags: [ go ]
 description: "Resumo de uma linha, usado no Google e ao compartilhar."
 featured: false
 toc: false
@@ -15,8 +15,8 @@ Comece com um parágrafo curto dizendo o que você aprendeu e por que importa.
 
 Texto normal em Markdown. **Negrito**, *itálico*, [link](https://exemplo.com).
 
-```sql
-SELECT * FROM tabela;
+```go
+fmt.Println("olá")
 ```
 
 ## O que eu levo disso

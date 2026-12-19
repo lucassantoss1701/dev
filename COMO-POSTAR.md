@@ -21,7 +21,7 @@ layout: post
 title: "Título do artigo"
 author: eu
 categories: [ Banco de dados ]
-tags: [ sql, modelagem ]
+tags: [ go, slices ]
 description: "Resumo de uma linha."
 featured: false
 toc: false
@@ -52,8 +52,8 @@ não aparecem no site.
 
 > citação
 
-```sql
-SELECT * FROM tabela;
+```go
+fmt.Println("olá")
 ```
 ```
 
