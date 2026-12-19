@@ -2,7 +2,7 @@
 layout: post
 title: "Título do artigo"
 author: eu
-categories: [ Banco de dados ]
+categories: [ Estruturas de dados ]
 tags: [ sql ]
 description: "Resumo de uma linha, usado no Google e ao compartilhar."
 featured: false
