@@ -1,0 +1,71 @@
+# ============================================================
+#  Configuração do blog. Depois de mudar este arquivo, faça
+#  commit e push: o site é reconstruído sozinho.
+# ============================================================
+
+# Nome e descrição que aparecem no topo do site
+name: "Meu Caderno de Estudos"
+title: "Meu Caderno de Estudos"
+description: "Anotações e artigos sobre o que eu estou aprendendo."
+
+logo: 'assets/images/logo.svg'
+favicon: 'assets/images/logo.svg'
+
+# Endereço do site. Se o repositório se chamar <usuario>.github.io,
+# deixe baseurl vazio (""). Se tiver outro nome, por exemplo "blog",
+# use baseurl: "/blog".
+url: "https://lucassantoss1701.github.io"
+baseurl: "/dev"
+
+# Seu usuário do GitHub (mostra o link "GitHub" no menu). Deixe vazio para esconder.
+github_user: "lucassantoss1701"
+
+lang: pt_BR
+timezone: America/Sao_Paulo
+include: ["_pages"]
+permalink: /:title/
+
+# Autor(es). No cabeçalho de cada artigo use: author: eu
+authors:
+  eu:
+    name: Seu Nome
+    display_name: Seu Nome
+    gravatar: ""   # opcional: hash MD5 do seu e-mail no gravatar.com para mostrar sua foto
+    # avatar: 'assets/images/minha-foto.jpg'   # ou use uma foto salva no repositório
+    web: ""
+    github: "https://github.com/lucassantoss1701"
+    description: "Escrevo aqui o que vou aprendendo nos estudos."
+
+# Plugins
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-archives
+
+jekyll-archives:
+  enabled:
+    - categories
+  layout: archive
+  permalinks:
+    category: '/category/:name/'
+
+# Quantos artigos por página na home
+paginate: 9
+paginate_path: /page:num/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: true
+
+# Recursos opcionais, desligados por padrão:
+# google_analytics: 'G-XXXXXXX'   # estatísticas de visita
+# disqus: 'seu-shortname'         # comentários nos artigos
+adsense: "disabled"
+lazyimages: "disabled"
+
+exclude: [README.md, COMO-POSTAR.md, LICENSE.txt, Gemfile, Gemfile.lock, vendor, .bundle]
