@@ -106,9 +106,11 @@ ga('send', 'pageview');
 ================================================== -->
 <div class="mainheading">
     <h1 class="sitetitle">{{ site.name }}</h1>
+    {% if site.description and site.description != "" %}
     <p class="lead">
         {{ site.description }}
     </p>
+    {% endif %}
 </div>
 
 <!-- Content

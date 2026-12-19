@@ -6,7 +6,7 @@
 # Nome e descrição que aparecem no topo do site
 name: "Lucas Santos"
 title: "Lucas Santos"
-description: "Compartilhando pra multiplicar."
+description: ""
 
 logo: 'assets/images/logo.svg'
 favicon: 'assets/images/logo.svg'
@@ -33,7 +33,7 @@ authors:
     avatar: 'https://github.com/lucassantoss1701.png'   # mesma foto do seu GitHub
     web: ""
     github: "https://github.com/lucassantoss1701"
-    description: "Conhecimento compartilhado é conhecimento multiplicado."
+    description: ""
 
 # Plugins
 plugins:

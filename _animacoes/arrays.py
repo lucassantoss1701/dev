@@ -1,13 +1,14 @@
 """Animações do artigo "Array x array dinâmico", feitas com Manim (https://www.manim.community).
 
-Para gerar os vídeos (precisa do Manim instalado):
+Cada cena é um passo a passo clicável, feito com Manim Slides (https://manim-slides.eertmans.be).
+Para gerar (precisa de: pip install manim manim-slides):
 
-    manim -qh _animacoes/arrays.py RemoverDuplicados AppendCrescendo
-
-Depois copie os .mp4 de media/videos/arrays/1080p60/ para assets/videos/arrays/
-(remover-duplicados.mp4 e append-crescendo.mp4).
+    manim render -qh _animacoes/arrays.py RemoverDuplicados AppendCrescendo
+    manim-slides convert RemoverDuplicados assets/slides/arrays/remover-duplicados.html -ccdn_url=../../vendor/reveal.js -creveal_theme=white -cbackground_color=white -ccontrols=true -cprogress=true -cslide_number=true -cloop=false -ccontrols_tutorial=false
+    manim-slides convert AppendCrescendo assets/slides/arrays/append-crescendo.html -ccdn_url=../../vendor/reveal.js -creveal_theme=white -cbackground_color=white -ccontrols=true -cprogress=true -cslide_number=true -cloop=false -ccontrols_tutorial=false
 """
 from manim import *
+from manim_slides import Slide
 
 config.background_color = WHITE
 
@@ -54,7 +55,7 @@ def ponteiro(nome, cor):
     return VGroup(seta, rot)
 
 
-class RemoverDuplicados(Scene):
+class RemoverDuplicados(Slide):
     def construct(self):
         nums = [1, 1, 2, 3, 3, 4]
         titulo = texto("Remover duplicados de um array ordenado", 34, weight=BOLD).to_edge(UP, buff=0.5)
@@ -71,7 +72,7 @@ class RemoverDuplicados(Scene):
         pk = ponteiro("k", LARANJA).next_to(cels[1], DOWN, buff=0.15).shift(RIGHT * 0.32)
         pi.shift(LEFT * 0.32)
         self.play(FadeIn(pi), FadeIn(pk))
-        self.wait(0.8)
+        self.next_slide()
 
         def troca_legenda(s):
             nova = texto(s, 26).to_edge(DOWN, buff=0.9)
@@ -87,7 +88,7 @@ class RemoverDuplicados(Scene):
                       cels[k - 1].quadrado.animate.set_stroke(AMARELO),
                       troca_legenda(f"nums[{i}] = {nums[i]}  é diferente do último único, nums[{k-1}] = {nums[k-1]}?"),
                       run_time=0.7)
-            self.wait(0.6)
+            self.next_slide()
             if nums[i] != nums[k - 1]:
                 self.play(troca_legenda(f"Sim! {nums[i]} é novo: escreve na posição k = {k}"), run_time=0.6)
                 copia = cels[i].valor.copy()
@@ -109,17 +110,17 @@ class RemoverDuplicados(Scene):
                 self.play(troca_legenda(f"Não: {nums[i]} é repetido, então só segue em frente"), run_time=0.6)
                 self.play(cels[i].quadrado.animate.set_stroke(AZUL).set_fill(AZUL_CLARO, 1),
                           cels[k - 1].quadrado.animate.set_stroke(AZUL), run_time=0.5)
-            self.wait(0.4)
+            self.next_slide()
 
         self.play(FadeOut(pi), FadeOut(pk))
         chave = Brace(VGroup(*cels[:k]), DOWN, color=AZUL)
         rot = texto(f"k = {k} números únicos", 26, AZUL, weight=BOLD).next_to(chave, DOWN, buff=0.15)
         self.play(GrowFromCenter(chave), FadeIn(rot), troca_legenda("O resto do array não importa."),
                   *[cels[j].animate.set_opacity(0.35) for j in range(k, len(nums))])
-        self.wait(2.5)
+        self.wait(0.5)
 
 
-class AppendCrescendo(Scene):
+class AppendCrescendo(Slide):
     def construct(self):
         valores = [10, 20, 30, 40, 50]
         lado = 0.95
@@ -132,6 +133,7 @@ class AppendCrescendo(Scene):
         status = texto("len = 0   cap = 0", 30, LARANJA, weight=BOLD).to_corner(UR, buff=0.6).shift(DOWN * 0.7)
         legenda = texto("var s []int  →  slice vazio, sem bloco reservado", 26).to_edge(DOWN, buff=0.6)
         self.play(FadeIn(status), FadeIn(legenda))
+        self.next_slide()
 
         def troca(m, s, **kw):
             novo = texto(s, kw.get("tam", 26), kw.get("cor", TINTA), weight=kw.get("peso", NORMAL)).move_to(m)
@@ -148,12 +150,15 @@ class AppendCrescendo(Scene):
                 novo = linha_de_celulas([], lado, novo_cap).move_to(y_novo).to_edge(LEFT, buff=2.6)
                 rot_novo = texto("bloco novo", 22, AZUL).next_to(novo, LEFT, buff=0.35)
                 self.play(FadeIn(novo, shift=UP * 0.2), FadeIn(rot_novo), run_time=0.7)
+                self.next_slide()
                 for j, d in enumerate(dados):
                     dest = Celula(d, lado).move_to(novo[j])
                     self.play(TransformFromCopy(atual[j], dest), run_time=0.45)
                     self.remove(novo[j])
                     novo.submobjects[j] = dest
                     self.add(dest)
+                if len(dados):
+                    self.next_slide()
                 if len(atual):
                     self.play(troca(legenda, "Copiou tudo. O bloco antigo é liberado."), FadeOut(atual), FadeOut(rot_atual), run_time=0.7)
                 cap = novo_cap
@@ -173,7 +178,7 @@ class AppendCrescendo(Scene):
             dados.append(v)
             self.play(troca(status, f"len = {len(dados)}   cap = {cap}", tam=30, cor=LARANJA, peso=BOLD), run_time=0.4)
             self.play(cel.quadrado.animate.set_fill(AZUL_CLARO, 1), run_time=0.3)
-            self.wait(0.5)
+            self.next_slide()
 
         self.play(troca(legenda, "5 appends, 4 crescimentos: como a capacidade dobra, eles ficam cada vez mais raros"), run_time=0.7)
-        self.wait(3)
+        self.wait(0.5)
