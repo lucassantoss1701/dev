@@ -11,3 +11,8 @@ estruturas-de-dados:
   titulo: "Estruturas de dados do zero"
   topico: "Estruturas de dados"
   descricao: "Das peças básicas, array e lista ligada, até as estruturas montadas em cima delas."
+
+banco-de-dados-acid:
+  titulo: "Banco de dados: ACID"
+  topico: "Banco de dados"
+  descricao: "O que é uma transação e o que o banco garante quando algo falha no meio ou quando várias rodam ao mesmo tempo."
