@@ -58,10 +58,7 @@ It happens when two transactions read the same value, each one calculates the ne
 
 Ana withdrew 100 at one ATM and paid 50 at another, at the same time. The balance should be 350 and ended up 450. No statement failed, and the bank just lost 100.
 
-This is the trickiest of the four, because it comes from code that looks normal: read, calculate in the program and write the result. Move one step at a time to see where it breaks:
-
-<div class="slides-frame"><iframe src="{{ site.baseurl }}/assets/slides/isolamento/lost-update.html" title="Step by step: a lost update and how to avoid it" loading="lazy" allowfullscreen></iframe></div>
-<p class="slides-hint">Click the slide and use the arrows (or → on the keyboard) to move forward. <a href="{{ site.baseurl }}/assets/slides/isolamento/lost-update.html" target="_blank">Open full screen</a></p>
+This is the trickiest of the four, because it comes from code that looks normal: read, calculate in the program and write the result.
 
 ## The isolation levels
 

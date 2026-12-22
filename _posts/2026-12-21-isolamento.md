@@ -61,10 +61,7 @@ Acontece quando duas transações leem o mesmo valor, cada uma calcula o novo po
 
 A Ana sacou 100 em um caixa e pagou 50 em outro, ao mesmo tempo. O saldo deveria ser 350 e ficou 450. Nenhum comando deu erro, e o banco acabou de perder 100.
 
-Este é o mais traiçoeiro dos quatro, porque nasce de um código que parece normal: ler, calcular no programa e gravar o resultado. Avance um passo de cada vez para ver onde ele quebra:
-
-<div class="slides-frame"><iframe src="{{ site.baseurl }}/assets/slides/isolamento/lost-update.html" title="Passo a passo: uma atualização perdida e como evitar" loading="lazy" allowfullscreen></iframe></div>
-<p class="slides-hint">Clique no slide e use as setas (ou → no teclado) para avançar. <a href="{{ site.baseurl }}/assets/slides/isolamento/lost-update.html" target="_blank">Abrir em tela cheia</a></p>
+Este é o mais traiçoeiro dos quatro, porque nasce de um código que parece normal: ler, calcular no programa e gravar o resultado.
 
 ## Os níveis de isolamento
 
