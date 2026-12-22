@@ -165,9 +165,9 @@ O caso do MySQL merece atenção. Rodando o lost update do desenho lá em cima e
 
 Por isso, "uso repeatable read" não quer dizer muita coisa sem dizer **em qual banco**. Antes de confiar em um nível, vale ler a página de isolamento da documentação do seu.
 
-## Exercício: conserte o lost update
+## Como evitar o lost update na prática
 
-Tente primeiro sozinho. O código abaixo lê o saldo, calcula no programa e grava. Como impedir que um saque se perca quando dois rodam juntos em read committed?
+O código abaixo é o jeito mais comum de cair no lost update: ele lê o saldo, calcula no programa e grava. Se dois saques rodarem juntos em read committed, um deles se perde. Existem três formas de resolver.
 
 ```go
 var saldo int

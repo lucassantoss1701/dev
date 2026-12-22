@@ -135,33 +135,6 @@ Esse detalhe muda entre os bancos. Quando um comando falha dentro de uma transa�
 
 Ou seja: no MySQL, aquele exemplo dos 600 terminaria com o Bruno em 800 se ninguém olhasse o erro. A regra que funciona em todos é a mesma: **deu erro em qualquer comando, faça `ROLLBACK`**. É o que o `defer tx.Rollback()` com `return err` já garante no nosso código em Go.
 
-## Teste você mesmo
-
-O jeito mais convincente de entender é derrubar o banco no meio. Com Docker, suba um PostgreSQL:
-
-```bash
-docker run --name acid -e POSTGRES_PASSWORD=senha -d postgres
-docker exec -it acid psql -U postgres
-```
-
-Crie a tabela `contas` do [artigo anterior]({{ site.baseurl }}/transacao/), abra uma transação e **não** faça o `COMMIT`:
-
-```sql
-BEGIN;
-UPDATE contas SET saldo = saldo - 100 WHERE id = 1;
-SELECT saldo FROM contas WHERE id = 1;   -- 400
-```
-
-Em outro terminal, mate o banco à força e ligue de novo:
-
-```bash
-docker kill acid
-docker start acid
-docker exec -it acid psql -U postgres -c "SELECT * FROM contas ORDER BY id"
-```
-
-A Ana está de volta com 500. Agora repita, desta vez com o `COMMIT` antes do `docker kill`: o 400 continua lá. Essa segunda parte já é a **durabilidade**, o D do ACID.
-
 ## Resumo
 
 - Atomicidade é a garantia de tudo ou nada: ou todas as queries da transação valem, ou nenhuma vale.
