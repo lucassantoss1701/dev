@@ -250,3 +250,5 @@ O `pgconn` vem do driver [pgx](https://github.com/jackc/pgx). Não adianta repet
 - Quanto mais alto o nível, menos problemas e mais custo, em espera ou em trabalho refeito.
 - O modelo pessimista trava antes e faz esperar. O otimista confere depois e faz recomeçar.
 - O mesmo nome de nível se comporta de um jeito em cada banco. O repeatable read do PostgreSQL evita o lost update, e o do MySQL não.
+
+No próximo artigo, a [consistência]({{ site.baseurl }}/consistencia/): o que faz os dados do banco não se contradizerem, e por que uma leitura logo depois de gravar pode trazer o valor antigo.

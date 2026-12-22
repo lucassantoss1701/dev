@@ -153,7 +153,7 @@ ACID é a sigla das quatro garantias que se espera de uma transação:
 | **I** | Isolamento | E se outra transação rodar ao mesmo tempo? |
 | **D** | Durabilidade | Depois do `COMMIT`, e se faltar energia? |
 
-Cada uma cobre um tipo de problema diferente. Nesta série vamos olhar de perto as duas que mais aparecem no dia a dia de quem programa: primeiro a **atomicidade**, que é a mais direta, e depois o **isolamento**, que tem mais detalhes e mais armadilhas.
+Cada uma cobre um tipo de problema diferente, e cada uma tem um artigo nesta série: a [atomicidade]({{ site.baseurl }}/atomicidade/), o [isolamento]({{ site.baseurl }}/isolamento/), a [consistência]({{ site.baseurl }}/consistencia/) e a [durabilidade]({{ site.baseurl }}/durabilidade/).
 
 ## Resumo
 
