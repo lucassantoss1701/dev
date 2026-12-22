@@ -1,0 +1,41 @@
+{% comment %}
+  Home organizada por série, na ordem de leitura. Recebe include.lang (pt ou en).
+  As séries aparecem na ordem de _data/series.yml, e os artigos de cada uma pelo campo "parte".
+  Artigos sem série vão para "Outros artigos", do mais novo para o mais antigo.
+{% endcomment %}
+{% assign t = site.data.i18n[include.lang] %}
+{% assign posts_idioma = site.posts | where: "lang", include.lang %}
+
+{% for item in site.data.series %}
+{% assign chave = item[0] %}
+{% assign s = item[1] %}
+{% assign partes = posts_idioma | where: "serie", chave | sort: "parte" %}
+{% if partes.size > 0 %}
+<section class="recent-posts serie-home" id="{{ chave }}">
+    <div class="section-title">
+        <h2><span>{% if include.lang == "en" %}{{ s.titulo_en }}{% else %}{{ s.titulo }}{% endif %}</span></h2>
+    </div>
+    <p class="serie-home-descricao">{% if include.lang == "en" %}{{ s.descricao_en }}{% else %}{{ s.descricao }}{% endif %} <span class="serie-home-qtd">{{ partes.size }} {{ t.artigos }}, {{ t.leia_na_ordem }}.</span></p>
+    <div class="row listrecent">
+        {% for post in partes %}
+        {% include postbox.html %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endfor %}
+
+{% assign sem_serie = "" | split: "" %}
+{% for post in posts_idioma %}{% unless post.serie %}{% assign sem_serie = sem_serie | push: post %}{% endunless %}{% endfor %}
+{% if sem_serie.size > 0 %}
+<section class="recent-posts">
+    <div class="section-title">
+        <h2><span>{{ t.outros_artigos }}</span></h2>
+    </div>
+    <div class="row listrecent">
+        {% for post in sem_serie %}
+        {% include postbox.html %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

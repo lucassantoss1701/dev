@@ -5,6 +5,10 @@ archive: false
 post_class: post-template
 ---
 
+{%- assign lang = page.lang | default: "pt" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}{%- assign outro_lang = "pt" -%}{%- else -%}{%- assign outro_lang = "en" -%}{%- endif -%}
+{%- assign traducao = site.posts | where: "lang", outro_lang | where: "slug", page.slug | first -%}
 <!-- Begin Article
 ================================================== -->
 <div class="container">
@@ -68,7 +72,7 @@ post_class: post-template
             {% assign parte_seguinte = nil %}
             {% if page.serie and site.data.series[page.serie] %}
                 {% assign serie = site.data.series[page.serie] %}
-                {% assign partes = site.posts | where: "serie", page.serie | sort: "parte" %}
+                {% assign partes = site.posts | where: "serie", page.serie | where: "lang", lang | sort: "parte" %}
                 {% for p in partes %}
                     {% if p.url == page.url %}
                         {% assign i_anterior = forloop.index0 | minus: 1 %}
@@ -79,6 +83,11 @@ post_class: post-template
             {% endif %}
 
             <div class="article-post">
+                {% if lang == "en" %}
+                <div class="aviso-idioma"><p>{{ t.nota_traducao }}{% if traducao %} <a href="{{ site.baseurl }}{{ traducao.url }}" hreflang="pt-BR">{{ t.ver_original }}</a>.{% endif %}</p></div>
+                {% elsif traducao %}
+                <div class="aviso-idioma"><p><a href="{{ site.baseurl }}{{ traducao.url }}" hreflang="en">{{ t.ler_traducao }}</a></p></div>
+                {% endif %}
                 {% if serie %}{% include serie.html %}{% endif %}
                 <!-- Toc if any -->
                 {% if page.toc %}
@@ -86,7 +95,7 @@ post_class: post-template
                         <p><em>{{page.beforetoc}}</em></p>
                     {% endif %}
                     <div class="toc mt-4 mb-4 lead">
-                        <h3 class="font-weight-bold">Sumário</h3>
+                        <h3 class="font-weight-bold">{{ t.sumario }}</h3>
                         {% include toc.html html=content %}
                     </div>
                 {% endif %}
@@ -104,7 +113,7 @@ post_class: post-template
             <!-- Post Date -->
             <p>
             <small>
-                <span class="post-date"><time class="post-date" datetime="{{ page.date | date:"%Y-%m-%d" }}">{% include data-pt.html date=page.date %}</time></span>           
+                <span class="post-date"><time class="post-date" datetime="{{ page.date | date:"%Y-%m-%d" }}">{% include data.html date=page.date lang=lang %}</time></span>           
                 {% if page.last_modified_at %}
                 (Atualizado em <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%d/%m/%Y" }}</time>)
                 {% endif %}
@@ -112,6 +121,7 @@ post_class: post-template
             </p>
 
             <!-- Post Categories -->
+            {% if lang == "pt" %}
             <div class="after-post-cats">
                 <ul class="tags mb-4">
                     {% assign sortedCategories = page.categories | sort %}
@@ -135,6 +145,7 @@ post_class: post-template
                     {% endfor %}
                 </ul>
             </div>
+            {% endif %}
             <!-- End Tags -->
 
             <!-- Prev/Next -->
@@ -142,18 +153,18 @@ post_class: post-template
             {% if serie %}
             {% comment %} Artigo de série: anterior e próximo seguem a série {% endcomment %}
             {% if parte_anterior %}
-            <a class="prev d-block col-md-6" href="{{ site.baseurl }}{{ parte_anterior.url }}"><small class="d-block serie-nav-rotulo">Parte anterior</small> &laquo; {{ parte_anterior.title }}</a>
+            <a class="prev d-block col-md-6" href="{{ site.baseurl }}{{ parte_anterior.url }}"><small class="d-block serie-nav-rotulo">{{ t.parte_anterior }}</small> &laquo; {{ parte_anterior.title }}</a>
             {% else %}
             <span class="d-block col-md-6"></span>
             {% endif %}
             {% if parte_seguinte %}
-            <a class="next d-block col-md-6 text-lg-right" href="{{ site.baseurl }}{{ parte_seguinte.url }}"><small class="d-block serie-nav-rotulo">Próxima parte</small> {{ parte_seguinte.title }} &raquo; </a>
+            <a class="next d-block col-md-6 text-lg-right" href="{{ site.baseurl }}{{ parte_seguinte.url }}"><small class="d-block serie-nav-rotulo">{{ t.proxima_parte }}</small> {{ parte_seguinte.title }} &raquo; </a>
             {% endif %}
             {% else %}
-            {% if page.previous.url %}
+            {% if page.previous.url and page.previous.lang == lang %}
             <a class="prev d-block col-md-6" href="{{ site.baseurl }}{{page.previous.url}}"> &laquo; {{page.previous.title}}</a>
             {% endif %}
-            {% if page.next.url %}
+            {% if page.next.url and page.next.lang == lang %}
             <a class="next d-block col-md-6 text-lg-right" href="{{ site.baseurl }}{{page.next.url}}">{{page.next.title}} &raquo; </a>
             {% endif %}
             {% endif %}

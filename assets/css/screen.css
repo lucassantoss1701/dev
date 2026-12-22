@@ -994,3 +994,41 @@ iframe {
     color: #6b7385;
     font-size: 0.8rem;
 }
+
+/* Home organizada por série */
+.serie-home {
+    margin-bottom: 1.5rem;
+}
+.serie-home-descricao {
+    margin: -0.5rem 0 1.5rem;
+    color: #4a5060;
+}
+.serie-home-qtd {
+    color: #6b7385;
+    white-space: nowrap;
+}
+.card-parte {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 4px;
+    background: #2b59c3;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Aviso de tradução e link para o outro idioma */
+.article-post .aviso-idioma {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: #f4f6fa;
+    color: #4a5060;
+    font-size: 0.9rem;
+}
+.article-post .aviso-idioma p {
+    margin: 0;
+}

@@ -1,5 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+{%- assign lang = page.lang | default: "pt" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- comment -%} Endereço da mesma página no outro idioma: a tradução do artigo, se houver, ou a home {%- endcomment -%}
+{%- if lang == "en" -%}{%- assign outro_lang = "pt" -%}{%- else -%}{%- assign outro_lang = "en" -%}{%- endif -%}
+{%- assign outro_url = site.data.i18n[outro_lang].home -%}
+{%- if page.layout == "post" -%}
+  {%- assign traducao = site.posts | where: "lang", outro_lang | where: "slug", page.slug | first -%}
+  {%- if traducao -%}{%- assign outro_url = traducao.url -%}{%- endif -%}
+{%- elsif page.url == t.sobre_url -%}
+  {%- assign outro_url = site.data.i18n[outro_lang].sobre_url -%}
+{%- endif -%}
+<html lang="{{ t.html_lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -48,7 +59,7 @@ ga('send', 'pageview');
     <div class="container pr-0">
 
     <!-- Begin Logo -->
-    <a class="navbar-brand" href="{{ site.baseurl }}/">
+    <a class="navbar-brand" href="{{ site.baseurl }}{{ t.home }}">
     <img src="{{ site.baseurl }}/{{ site.logo }}" alt="{{ site.name }}">
     </a>
     <!-- End Logo -->
@@ -63,20 +74,26 @@ ga('send', 'pageview');
 
             <ul class="navbar-nav ml-auto">
 
-                {% if page.url == "/" %}
+                {% if page.url == t.home %}
                 <li class="nav-item active">
                 {% else %}
                 <li class="nav-item">
                 {% endif %}
-                <a class="nav-link" href="{{ site.baseurl }}/index.html">Blog</a>
+                <a class="nav-link" href="{{ site.baseurl }}{{ t.home }}">{{ t.blog }}</a>
+                </li>
+
+                {% if lang == "pt" %}
+                <li class="nav-item">
+                <a class="nav-link" href="{{ site.baseurl }}/categories">{{ t.categorias }}</a>
+                </li>
+                {% endif %}
+
+                <li class="nav-item">
+                <a class="nav-link" href="{{ site.baseurl }}{{ t.sobre_url }}">{{ t.sobre }}</a>
                 </li>
 
                 <li class="nav-item">
-                <a class="nav-link" href="{{ site.baseurl }}/categories">Categorias</a>
-                </li>
-
-                <li class="nav-item">
-                <a class="nav-link" href="{{ site.baseurl }}/about">Sobre</a>
+                <a class="nav-link" href="{{ site.baseurl }}{{ outro_url }}" hreflang="{{ site.data.i18n[outro_lang].html_lang }}">{{ t.outro_idioma }}</a>
                 </li>
 
                 {% if site.github_user and site.github_user != "" %}
@@ -143,10 +160,17 @@ ga('send', 'pageview');
 	<div class="d-md-flex h-100">
 		<div class="col-md-4 transpdark align-self-center text-center h-100">
             <div class="d-md-flex align-items-center justify-content-center h-100">
-                <h2 class="d-md-block align-self-center py-1 font-weight-light">Explorar <span class="d-none d-md-inline">→</span></h2>
+                <h2 class="d-md-block align-self-center py-1 font-weight-light">{{ t.explorar }} <span class="d-none d-md-inline">→</span></h2>
             </div>
 		</div>
 		<div class="col-md-8 p-5 align-self-center text-center">
+            {% if lang == "en" %}
+                {% assign posts_en = site.posts | where: "lang", "en" %}
+                {% for item in site.data.series %}
+                    {% assign n = posts_en | where: "serie", item[0] | size %}
+                    {% if n > 0 %}<a class="mt-1 mb-1" href="{{ site.baseurl }}/en/#{{ item[0] }}">{{ item[1].titulo_en }} ({{ n }})</a>{% endif %}
+                {% endfor %}
+            {% else %}
             {% assign categories_list = site.categories %}
             {% if categories_list.first[0] == null %}
                 {% for category in categories_list %}
@@ -158,6 +182,7 @@ ga('send', 'pageview');
                 {% endfor %}
             {% endif %}
             {% assign categories_list = nil %}
+            {% endif %}
 		</div>
 	</div>
 </div>
@@ -171,7 +196,7 @@ ga('send', 'pageview');
                 Copyright © {{ site.time | date: "%Y" }} {{ site.name }} 
             </div>
             <div class="col-md-6 col-sm-6 text-center text-lg-right">    
-                Feito com Jekyll e o tema <a target="_blank" href="https://github.com/wowthemesnet/mediumish-theme-jekyll">Mediumish</a>
+                {{ t.feito_com }} <a target="_blank" href="https://github.com/wowthemesnet/mediumish-theme-jekyll">Mediumish</a>
             </div>
         </div>
     </div>

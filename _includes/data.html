@@ -1,0 +1,5 @@
+{%- if include.lang == "en" -%}
+{{- include.date | date: "%b %-d, %Y" -}}
+{%- else -%}
+{%- include data-pt.html date=include.date -%}
+{%- endif -%}

@@ -11,8 +11,12 @@ estruturas-de-dados:
   titulo: "Estruturas de dados do zero"
   topico: "Estruturas de dados"
   descricao: "Das peças básicas, array e lista ligada, até as estruturas montadas em cima delas."
+  titulo_en: "Data structures from scratch"
+  descricao_en: "From the basic building blocks, arrays and linked lists, to the structures built on top of them."
 
 banco-de-dados-acid:
   titulo: "Banco de dados: ACID"
   topico: "Banco de dados"
-  descricao: "O que é uma transação e o que o banco garante quando algo falha no meio ou quando várias rodam ao mesmo tempo."
+  descricao: "O que é uma transação e as quatro garantias do ACID: atomicidade, isolamento, consistência e durabilidade."
+  titulo_en: "Databases: ACID"
+  descricao_en: "What a transaction is and the four ACID guarantees: atomicity, isolation, consistency and durability."

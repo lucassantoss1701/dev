@@ -68,6 +68,12 @@ O artigo ganha uma caixa no topo com todas as partes da série, e os links de
 anterior e próximo no fim da página passam a seguir a ordem da série, e não a data
 de publicação. Artigos fora de série continuam com a navegação por data.
 
+## Versão em inglês
+
+A tradução de um artigo fica em `_posts/en/`, com **o mesmo nome de arquivo** do original. O site liga os dois sozinho: o artigo em português ganha o link "Read this article in English", e o em inglês ganha o aviso de que a tradução foi feita com o Claude, com link para o original. No cabeçalho da tradução, use os mesmos `serie`, `parte`, `image` e `date` do original, e deixe sem `categories` e `tags`. Os links para outros artigos dentro do texto em inglês apontam para `/en/<nome>/`.
+
+A home em inglês fica em `/en/`. Os textos fixos do site (menu, "Parte", "Sumário" etc.) em cada idioma ficam em `_data/i18n.yml`, e o nome das séries em inglês fica em `_data/series.yml` (`titulo_en` e `descricao_en`).
+
 ## Markdown que você vai usar
 
 ```markdown

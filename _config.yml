@@ -67,4 +67,12 @@ kramdown:
 adsense: "disabled"
 lazyimages: "disabled"
 
+# Idioma de cada artigo. Os artigos em português ficam em _posts/ e as traduções
+# para o inglês em _posts/en/, com o mesmo nome de arquivo do original.
+defaults:
+  - scope: { path: "", type: posts }
+    values: { lang: pt }
+  - scope: { path: "_posts/en", type: posts }
+    values: { lang: en, permalink: "/en/:title/" }
+
 exclude: [README.md, COMO-POSTAR.md, LICENSE.txt, Gemfile, Gemfile.lock, vendor, .bundle]
