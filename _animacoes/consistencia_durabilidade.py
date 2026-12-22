@@ -3,8 +3,7 @@
 Cada cena é um passo a passo clicável, feito com Manim Slides (https://manim-slides.eertmans.be).
 Para gerar (precisa de: pip install manim manim-slides):
 
-    manim render -qh _animacoes/consistencia_durabilidade.py ReplicaAtrasada CommitEQueda
-    manim-slides convert ReplicaAtrasada assets/slides/consistencia/replica-atrasada.html -ccdn_url=../../vendor/reveal.js -creveal_theme=white -cbackground_color=white -ccontrols=true -cprogress=true -cslide_number=true -cloop=false -ccontrols_tutorial=false
+    manim render -qh _animacoes/consistencia_durabilidade.py CommitEQueda
     manim-slides convert CommitEQueda assets/slides/durabilidade/commit-e-queda.html -ccdn_url=../../vendor/reveal.js -creveal_theme=white -cbackground_color=white -ccontrols=true -cprogress=true -cslide_number=true -cloop=false -ccontrols_tutorial=false
 """
 from manim import *
@@ -57,47 +56,6 @@ class Passo(Slide):
 
 def seta(a, b, cor=AZUL):
     return Arrow(a, b, buff=0.15, color=cor, stroke_width=6, max_tip_length_to_length_ratio=0.12)
-
-
-class ReplicaAtrasada(Passo):
-    def construct(self):
-        self.comeca("Ler logo depois de gravar", "Um primário recebe as gravações e copia tudo para uma réplica.")
-        prog = No("", "programa", 2.6, 1.0).move_to(LEFT * 4.6 + DOWN * 0.2)
-        prim = No("primário", "saldo = 500").move_to(RIGHT * 1.6 + UP * 1.5)
-        rep = No("réplica", "saldo = 500").move_to(RIGHT * 1.6 + DOWN * 1.7)
-        self.play(FadeIn(prog), FadeIn(prim), FadeIn(rep), FadeIn(self.legenda))
-        self.next_slide()
-
-        s1 = seta(prog.caixa.get_right(), prim.caixa.get_left())
-        self.play(GrowArrow(s1), prim.muda("saldo = 400", LARANJA),
-                  self.troca("O programa grava 400 no primário, e o COMMIT responde OK."), run_time=0.9)
-        self.next_slide()
-
-        copia = DashedLine(prim.caixa.get_bottom(), rep.nome.get_top() + UP * 0.08, color=CINZA, stroke_width=4, dash_length=0.15)
-        atraso = texto("cópia ainda a caminho", 22, CINZA).next_to(copia, RIGHT, buff=0.2)
-        self.play(Create(copia), FadeIn(atraso), prim.muda("saldo = 400"),
-                  self.troca("A cópia para a réplica ainda não chegou."), run_time=0.8)
-        self.next_slide()
-
-        s2 = seta(rep.caixa.get_left(), prog.caixa.get_right() + DOWN * 0.25, LARANJA)
-        self.play(GrowArrow(s2), rep.caixa.animate.set_stroke(LARANJA).set_fill(LARANJA_CLARO),
-                  self.troca("Logo em seguida, ele lê na réplica... e recebe 500.", LARANJA), run_time=0.9)
-        self.next_slide()
-
-        self.play(self.troca("Os dados estão certos no primário. A leitura é que veio velha."), run_time=0.7)
-        self.next_slide()
-
-        self.play(FadeOut(s2), rep.muda("saldo = 400"), rep.caixa.animate.set_stroke(AZUL).set_fill(AZUL_CLARO),
-                  FadeOut(atraso), copia.animate.set_color(AZUL),
-                  self.troca("A cópia chega, e a réplica passa a mostrar 400."), run_time=0.9)
-        self.next_slide()
-
-        s3 = seta(rep.caixa.get_left(), prog.caixa.get_right() + DOWN * 0.25)
-        self.play(GrowArrow(s3), self.troca("Uma nova leitura já recebe 400. Isso é consistência eventual."), run_time=0.8)
-        self.next_slide()
-
-        self.play(FadeOut(s3), FadeOut(s1), self.troca("Para não ver o valor velho: leia do primário logo depois de gravar."), run_time=0.8)
-        self.wait(0.5)
 
 
 class CommitEQueda(Passo):

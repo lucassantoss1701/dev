@@ -139,10 +139,7 @@ A cópia do primário para a réplica leva um tempo. Pode ser 1 milissegundo ou,
 
 ![O programa grava 400 no primário e logo depois lê da réplica, que ainda mostra 500]({{ site.baseurl }}/assets/images/posts/consistencia/2-replica-atrasada.svg)
 
-Os dados estão certos. O primário tem 400, e a réplica também vai ter daqui a pouco. Só que a leitura foi feita **cedo demais** e trouxe o valor velho. Avance um passo de cada vez:
-
-<div class="slides-frame"><iframe src="{{ site.baseurl }}/assets/slides/consistencia/replica-atrasada.html" title="Passo a passo: ler da réplica logo depois de gravar" loading="lazy" allowfullscreen></iframe></div>
-<p class="slides-hint">Clique no slide e use as setas (ou → no teclado) para avançar. <a href="{{ site.baseurl }}/assets/slides/consistencia/replica-atrasada.html" target="_blank">Abrir em tela cheia</a></p>
+Os dados estão certos. O primário tem 400, e a réplica também vai ter daqui a pouco. Só que a leitura foi feita **cedo demais** e trouxe o valor velho.
 
 ### Consistência eventual
 

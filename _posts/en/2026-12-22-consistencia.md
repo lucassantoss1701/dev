@@ -136,10 +136,7 @@ Copying from the primary to the replica takes time. It can be 1 millisecond or, 
 
 ![The program writes 400 to the primary and right after reads from the replica, which still shows 500]({{ site.baseurl }}/assets/images/posts/consistencia/2-replica-atrasada.svg)
 
-The data is right. The primary has 400, and the replica will have it too in a moment. But the read happened **too early** and brought back the old value. Move one step at a time:
-
-<div class="slides-frame"><iframe src="{{ site.baseurl }}/assets/slides/consistencia/replica-atrasada.html" title="Step by step: reading from the replica right after writing" loading="lazy" allowfullscreen></iframe></div>
-<p class="slides-hint">Click the slide and use the arrows (or → on the keyboard) to move forward. <a href="{{ site.baseurl }}/assets/slides/consistencia/replica-atrasada.html" target="_blank">Open full screen</a></p>
+The data is right. The primary has 400, and the replica will have it too in a moment. But the read happened **too early** and brought back the old value.
 
 ### Eventual consistency
 
