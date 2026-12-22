@@ -2,6 +2,7 @@
 layout: post
 title: "Consistência: quando os dados e as leituras contam a mesma história"
 date: 2026-12-22 10:00:00 -0300
+image: assets/images/posts/consistencia/capa.jpg
 serie: banco-de-dados-acid
 parte: 4
 author: eu

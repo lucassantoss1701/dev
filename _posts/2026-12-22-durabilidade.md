@@ -2,6 +2,7 @@
 layout: post
 title: "Durabilidade: o que garante que um COMMIT sobrevive a uma queda"
 date: 2026-12-22 10:10:00 -0300
+image: assets/images/posts/durabilidade/capa.jpg
 serie: banco-de-dados-acid
 parte: 5
 author: eu
