@@ -109,6 +109,8 @@ Para dar a cada transação a sua própria foto, o banco guarda **mais de uma ve
 
 O grande ganho é que **quem lê não trava quem escreve, e quem escreve não trava quem lê**. A transação 1 segue lendo a versão antiga enquanto a nova já está valendo para os outros. O preço é guardar versões antigas até que ninguém mais precise delas.
 
+Onde essas versões antigas ficam depende do banco. No PostgreSQL, o `UPDATE` grava uma linha nova e a antiga continua na própria tabela, até o `VACUUM` limpá-la. No MySQL e no Oracle, a linha é alterada no lugar, e o valor antigo vai para o **undo log**. Uma transação que precisa da versão antiga pega a linha atual e desfaz as mudanças usando o undo. Por isso uma transação muito longa pesa nos dois casos: ela obriga o banco a guardar versões antigas por mais tempo, seja na tabela, seja no undo.
+
 ### Se o snapshot evita os quatro, para que o serializable?
 
 Porque existe um quinto problema, que não está na tabela: o **write skew**. Um hospital exige pelo menos um médico de plantão. Ana e Bruno estão de plantão, e os dois pedem para sair ao mesmo tempo:

@@ -48,6 +48,17 @@ That is how the same structure serves both properties: the WAL guarantees that w
 
 One side effect: if the database went a long time without a checkpoint, there is a lot of WAL to replay, and starting again can take a while.
 
+### The cost of a checkpoint
+
+The checkpoint is the moment when every page changed in memory has to go to disk. If there are many, the disk gets busy and queries running at the same time get slower. It is one of the explanations for that query that takes 1 ms almost always and, every now and then, 50 ms for no apparent reason.
+
+The WAL cannot grow forever: after a checkpoint, everything before it is already in the tables and can be discarded. How much WAL the database accumulates before forcing a checkpoint is a trade-off:
+
+- **Small WAL:** frequent checkpoints, each with little work, and fast recovery after a crash.
+- **Large WAL:** rare, heavier checkpoints, and more WAL to replay if the server goes down.
+
+In PostgreSQL, this is controlled by `max_wal_size` (1 GB by default) and `checkpoint_timeout` (5 minutes). To avoid overloading the disk all at once, it spreads the page writes over the interval until the next checkpoint, controlled by `checkpoint_completion_target` (0.9 by default, that is, 90% of the interval).
+
 ## The operating system lies
 
 So far, "writing to disk" looked like a single thing. It is not. When a program asks to write to a file with the `write()` call, the operating system (OS) usually does **not** write to disk right away:

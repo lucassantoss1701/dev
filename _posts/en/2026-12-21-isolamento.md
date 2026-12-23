@@ -106,6 +106,8 @@ To give each transaction its own picture, the database keeps **more than one ver
 
 The big win is that **readers do not block writers, and writers do not block readers**. Transaction 1 keeps reading the old version while the new one is already in effect for everyone else. The price is keeping old versions until nobody needs them anymore.
 
+Where those old versions live depends on the database. In PostgreSQL, `UPDATE` writes a new row and the old one stays in the table itself, until `VACUUM` cleans it up. In MySQL and Oracle, the row is changed in place, and the old value goes to the **undo log**. A transaction that needs the old version takes the current row and rolls back the changes using the undo. That is why a very long transaction is costly in both cases: it forces the database to keep old versions longer, either in the table or in the undo.
+
 ### If snapshot prevents all four, why serializable?
 
 Because there is a fifth problem, which is not in the table: **write skew**. A hospital requires at least one doctor on call. Ana and Bruno are on call, and both ask to leave at the same time:

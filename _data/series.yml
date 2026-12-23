@@ -20,3 +20,10 @@ banco-de-dados-acid:
   descricao: "O que é uma transação e as quatro garantias do ACID: atomicidade, isolamento, consistência e durabilidade."
   titulo_en: "Databases: ACID"
   descricao_en: "What a transaction is and the four ACID guarantees: atomicity, isolation, consistency and durability."
+
+banco-de-dados-armazenamento:
+  titulo: "Banco de dados: como os dados ficam no disco"
+  topico: "Banco de dados"
+  descricao: "Páginas, heap, índices, chave primária e o armazenamento por linha e por coluna: o que acontece por baixo de cada consulta."
+  titulo_en: "Databases: how data is stored on disk"
+  descricao_en: "Pages, the heap, indexes, primary keys and row versus column storage: what happens underneath every query."

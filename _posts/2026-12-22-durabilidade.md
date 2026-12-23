@@ -51,6 +51,17 @@ Se o servidor cair antes do checkpoint, as tabelas em disco estão desatualizada
 
 Um efeito colateral: se o banco ficou muito tempo sem checkpoint, há muito WAL para refazer, e ligar de novo pode demorar.
 
+### O custo do checkpoint
+
+O checkpoint é o momento em que todas as páginas alteradas na memória precisam ir para o disco. Se forem muitas, o disco fica ocupado e as consultas que rodam ao mesmo tempo ficam mais lentas. É uma das explicações para aquela consulta que leva 1 ms quase sempre e, de vez em quando, 50 ms sem motivo aparente.
+
+O WAL não pode crescer para sempre: depois do checkpoint, o que veio antes dele já está nas tabelas e pode ser descartado. Quanto WAL o banco acumula antes de forçar um checkpoint é uma troca:
+
+- **WAL pequeno:** checkpoints frequentes, cada um com pouco trabalho, e recuperação rápida depois de uma queda.
+- **WAL grande:** checkpoints raros e mais pesados, e mais WAL para refazer se o servidor cair.
+
+No PostgreSQL, isso é controlado por `max_wal_size` (1 GB por padrão) e `checkpoint_timeout` (5 minutos). Para não sobrecarregar o disco de uma vez, ele espalha a gravação das páginas ao longo do intervalo até o próximo checkpoint, controlado por `checkpoint_completion_target` (0,9 por padrão, ou seja, 90% do intervalo).
+
 ## O sistema operacional mente
 
 Até aqui, "gravar no disco" pareceu uma coisa só. Não é. Quando um programa pede para gravar um arquivo com a chamada `write()`, o sistema operacional (SO) normalmente **não** grava no disco na hora:
