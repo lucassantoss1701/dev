@@ -2,6 +2,7 @@
 layout: post
 title: "Chave primária e índice secundário: quando a tabela é o próprio índice"
 date: 2026-12-23 10:05:00 -0300
+image: assets/images/posts/chave-primaria/capa.jpg
 serie: banco-de-dados-armazenamento
 parte: 2
 author: eu

@@ -2,6 +2,7 @@
 layout: post
 title: "Primary key and secondary index: when the table is the index itself"
 date: 2026-12-23 10:05:00 -0300
+image: assets/images/posts/chave-primaria/capa.jpg
 serie: banco-de-dados-armazenamento
 parte: 2
 author: eu

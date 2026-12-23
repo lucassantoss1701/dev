@@ -2,6 +2,7 @@
 layout: post
 title: "Pages, heap and indexes: how a table is stored on disk"
 date: 2026-12-23 10:00:00 -0300
+image: assets/images/posts/paginas-e-indices/capa.jpg
 serie: banco-de-dados-armazenamento
 parte: 1
 author: eu
