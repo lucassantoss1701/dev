@@ -2,6 +2,7 @@
 layout: post
 title: "Bloom filter: saber que não existe sem procurar"
 date: 2026-12-24 09:30:00 -0300
+image: assets/images/posts/bloom-filter/capa.jpg
 serie: banco-de-dados-indices
 parte: 7
 author: eu

@@ -2,6 +2,7 @@
 layout: post
 title: "Armazenamento por linha e por coluna: o mesmo dado, dois jeitos de guardar"
 date: 2026-12-23 10:10:00 -0300
+image: assets/images/posts/linha-e-coluna/capa.jpg
 serie: banco-de-dados-armazenamento
 parte: 3
 author: eu

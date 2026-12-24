@@ -2,6 +2,7 @@
 layout: post
 title: "Covering index: answering without going to the table"
 date: 2026-12-24 09:20:00 -0300
+image: assets/images/posts/indice-de-cobertura/capa.jpg
 serie: banco-de-dados-indices
 parte: 5
 author: eu

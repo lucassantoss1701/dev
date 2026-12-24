@@ -2,6 +2,7 @@
 layout: post
 title: "Por que o banco ignora o seu índice"
 date: 2026-12-24 09:10:00 -0300
+image: assets/images/posts/indice-ignorado/capa.jpg
 serie: banco-de-dados-indices
 parte: 3
 author: eu

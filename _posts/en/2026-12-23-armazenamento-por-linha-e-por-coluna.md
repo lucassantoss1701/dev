@@ -2,6 +2,7 @@
 layout: post
 title: "Row and column storage: the same data, two ways to store it"
 date: 2026-12-23 10:10:00 -0300
+image: assets/images/posts/linha-e-coluna/capa.jpg
 serie: banco-de-dados-armazenamento
 parte: 3
 author: eu

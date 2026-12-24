@@ -2,6 +2,7 @@
 layout: post
 title: "Seq Scan, Index Scan and Bitmap Scan: how the database chooses"
 date: 2026-12-24 09:05:00 -0300
+image: assets/images/posts/tipos-de-scan/capa.jpg
 serie: banco-de-dados-indices
 parte: 2
 author: eu

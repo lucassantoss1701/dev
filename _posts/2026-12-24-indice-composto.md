@@ -2,6 +2,7 @@
 layout: post
 title: "Índice composto: por que a ordem das colunas importa"
 date: 2026-12-24 09:15:00 -0300
+image: assets/images/posts/indice-composto/capa.jpg
 serie: banco-de-dados-indices
 parte: 4
 author: eu
