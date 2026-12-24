@@ -115,6 +115,17 @@ SELECT pg_size_pretty(pg_relation_size('t_seq_pkey')),    -- 43 MB
 
 The insert got more than 3 times slower and the index almost doubled. Part of that is size (a UUID takes 16 bytes, a `BIGINT` takes 8). The rest comes from pages split in the middle, which are left with spare room.
 
+There is a second effect, which only shows up when the index no longer fits in the database's memory (`shared_buffers`, 128 MB by default). With 5 million rows in each table, the UUID index was already 192 MB. Inserting 100 thousand more rows:
+
+| | Pages fetched from outside the cache | Time |
+|---|---|---|
+| Sequential `BIGINT` | 7 | 0.17 s |
+| Random UUID | 36,620 | 1.06 s |
+
+With the sequential key, the current page is always in the cache. With the random one, the database has to bring in a page to write a single key, evicts another from the cache to make room and, right after, may need exactly the one that left.
+
+Reads feel it too. In many systems, what gets read most is what was just created: the order someone just placed, the message that just arrived. With keys in creation order, those rows are on the same index pages, which are already in memory. If access really is random, as in a URL shortener, key order only helps with writes.
+
 If you need UUIDs, for example to generate the key in the application without asking the database, use **version 7**. It starts with the time it was generated, so new keys are always larger than old ones and go to the end of the index, like a sequence. PostgreSQL 18 has the `uuidv7()` function, and in Go the `github.com/google/uuid` package generates this version:
 
 ```go

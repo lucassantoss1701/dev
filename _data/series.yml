@@ -27,3 +27,10 @@ banco-de-dados-armazenamento:
   descricao: "Páginas, heap, índices, chave primária e o armazenamento por linha e por coluna: o que acontece por baixo de cada consulta."
   titulo_en: "Databases: how data is stored on disk"
   descricao_en: "Pages, the heap, indexes, primary keys and row versus column storage: what happens underneath every query."
+
+banco-de-dados-indices:
+  titulo: "Banco de dados: índices na prática"
+  topico: "Banco de dados"
+  descricao: "Como ler o plano de uma consulta, como o banco escolhe um índice e como criar o índice certo sem parar a produção."
+  titulo_en: "Databases: indexes in practice"
+  descricao_en: "How to read a query plan, how the database picks an index, and how to create the right one without stopping production."

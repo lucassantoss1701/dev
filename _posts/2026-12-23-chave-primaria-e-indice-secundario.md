@@ -118,6 +118,17 @@ SELECT pg_size_pretty(pg_relation_size('t_seq_pkey')),    -- 43 MB
 
 A inserção ficou mais de 3 vezes mais lenta e o índice quase dobrou. Parte disso é o tamanho (um UUID ocupa 16 bytes, um `BIGINT` ocupa 8). O resto vem das páginas divididas no meio, que ficam com espaço sobrando.
 
+Há um segundo efeito, que só aparece quando o índice não cabe mais na memória do banco (o `shared_buffers`, 128 MB por padrão). Com 5 milhões de linhas em cada tabela, o índice de UUID já tinha 192 MB. Inserindo mais 100 mil linhas:
+
+| | Páginas buscadas fora do cache | Tempo |
+|---|---|---|
+| `BIGINT` sequencial | 7 | 0,17 s |
+| UUID aleatório | 36.620 | 1,06 s |
+
+Com a chave sequencial, a página da vez está sempre no cache. Com a aleatória, o banco precisa trazer uma página para gravar uma única chave, tira outra do cache para abrir espaço e, logo depois, pode precisar justamente da que saiu.
+
+As leituras também sentem. Em muitos sistemas, o mais consultado é o que acabou de ser criado: o pedido que a pessoa acabou de fazer, a mensagem que acabou de chegar. Com chave em ordem de criação, essas linhas estão nas mesmas páginas do índice, que já estão na memória. Se o acesso é mesmo ao acaso, como em um encurtador de links, a ordem da chave ajuda só na escrita.
+
 Se você precisa de UUID, por exemplo para gerar a chave na aplicação sem consultar o banco, use a **versão 7**. Ela começa com o horário em que foi gerada, então chaves novas são sempre maiores que as antigas e entram no fim do índice, como uma sequência. O PostgreSQL 18 tem a função `uuidv7()`, e em Go o pacote `github.com/google/uuid` gera essa versão:
 
 ```go
