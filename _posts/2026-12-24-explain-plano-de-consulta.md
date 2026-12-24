@@ -2,6 +2,7 @@
 layout: post
 title: "EXPLAIN: como ler o plano de uma consulta"
 date: 2026-12-24 09:00:00 -0300
+image: assets/images/posts/explain/capa.jpg
 serie: banco-de-dados-indices
 parte: 1
 author: eu

@@ -2,6 +2,7 @@
 layout: post
 title: "Creating an index in production without locking the table"
 date: 2026-12-24 09:25:00 -0300
+image: assets/images/posts/indice-em-producao/capa.jpg
 serie: banco-de-dados-indices
 parte: 6
 author: eu
