@@ -13,7 +13,7 @@ featured: false
 toc: true
 ---
 
-No [artigo sobre arrays]({{ site.baseurl }}{% post_url 2026-12-19-array-vs-array-dinamico %}) vimos que guardar os itens lado a lado na memória deixa o acesso por índice muito rápido, mas cobra um preço: para inserir ou remover no começo ou no meio, todos os itens seguintes precisam andar uma casa. A **lista ligada** faz a troca contrária. Ela abre mão dos itens lado a lado e, em troca, consegue inserir e remover sem deslocar nada. Neste artigo você vai ver como ela funciona por dentro, quanto custa cada operação e quando ela vale mais que um array. Os exemplos continuam em Go.
+No [artigo sobre arrays]({{ site.baseurl }}/array-vs-array-dinamico/) vimos que guardar os itens lado a lado na memória deixa o acesso por índice muito rápido, mas cobra um preço: para inserir ou remover no começo ou no meio, todos os itens seguintes precisam andar uma casa. A **lista ligada** faz a troca contrária. Ela abre mão dos itens lado a lado e, em troca, consegue inserir e remover sem deslocar nada. Neste artigo você vai ver como ela funciona por dentro, quanto custa cada operação e quando ela vale mais que um array. Os exemplos continuam em Go.
 
 ## O que é uma lista ligada
 
